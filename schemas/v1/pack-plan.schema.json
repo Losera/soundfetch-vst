@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soundfetch.local/schemas/v1/pack-plan.schema.json",
+  "title": "PackPlan",
+  "type": "object",
+  "required": ["schema_version", "title", "prompt", "slots"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["role", "query", "providers", "desired_count"],
+        "properties": {
+          "role": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "query": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "providers": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["freesound", "archive", "video"] }
+          },
+          "filters": { "type": "object", "additionalProperties": { "type": "string" } },
+          "desired_count": { "type": "integer", "minimum": 1, "maximum": 32 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

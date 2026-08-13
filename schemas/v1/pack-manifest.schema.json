@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soundfetch.local/schemas/v1/pack-manifest.schema.json",
+  "title": "PackManifest",
+  "type": "object",
+  "required": ["schema_version", "pack_id", "title", "created_at", "items"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "pack_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "source_snapshot_ids": { "type": "array", "items": { "type": "string" } },
+    "ai_provenance": {
+      "type": ["object", "null"],
+      "properties": {
+        "provider": { "const": "openai" },
+        "model": { "type": "string" },
+        "prompt": { "type": "string" },
+        "plan": { "$ref": "pack-plan.schema.json" }
+      },
+      "required": ["provider", "model", "prompt", "plan"],
+      "additionalProperties": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "provider_id", "order", "local_file", "checksum", "license", "approved_at"],
+        "properties": {
+          "provider": { "type": "string" },
+          "provider_id": { "type": "string" },
+          "order": { "type": "integer", "minimum": 0 },
+          "local_file": { "type": "string", "minLength": 1 },
+          "checksum": { "type": "string", "minLength": 1 },
+          "license": { "type": "string", "minLength": 1 },
+          "gen_ai_preference": { "type": ["string", "null"] },
+          "approved_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

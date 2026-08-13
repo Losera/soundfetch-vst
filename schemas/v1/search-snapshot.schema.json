@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soundfetch.local/schemas/v1/search-snapshot.schema.json",
+  "title": "SearchSnapshot",
+  "type": "object",
+  "required": ["schema_version", "snapshot_id", "created_at", "request", "versions", "results"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "request": { "$ref": "search-request.schema.json" },
+    "versions": {
+      "type": "object",
+      "required": ["helper", "soundfetch"],
+      "properties": {
+        "helper": { "type": "string" },
+        "soundfetch": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "provider_id", "provider_rank", "name", "metadata"],
+        "properties": {
+          "provider": { "type": "string" },
+          "provider_id": { "type": "string" },
+          "provider_rank": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "download_url": { "type": ["string", "null"] },
+          "file_format": { "type": ["string", "null"] },
+          "checksum": { "type": ["string", "null"] },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

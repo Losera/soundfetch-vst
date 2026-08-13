@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soundfetch-vst-helper"
+version = "0.1.0"
+description = "Local helper process for Soundfetch VST"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  # Replace this immutable beta commit with soundfetch==0.4.0 after the
+  # independently install-verified release is published.
+  "soundfetch @ git+https://github.com/Losera/soundfetch.git@f3991e79b6ace48bb3dc2539bedeea69d1e2cac6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jsonschema>=4.23",
+  "pytest>=8.3",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+soundfetch-vst-helper = "soundfetch_vst_helper.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soundfetch_vst_helper"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

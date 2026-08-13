@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.vscode/
+build/
+cmake-build-*/
+node_modules/
+ui/dist/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+coverage.xml
